@@ -1,12 +1,14 @@
-# n  src            start dur  timestamp  caption  ([từ khoá] được highlight)
+# n  src            start dur  timestamp  caption   ([từ khoá] highlight · "=" giữ chữ của cut trước · jump cut = nhiều đoạn liên tiếp cùng clip)
 00 IMG_3658.MOV    1.8   3.0  -          -
-01 IMG_3662.MOV    1.8   2.5  11:54 AM   [clock] in
-02 IMG_3693.MOV    7.5   2.5  12:05 PM   she brought [inspo]
-03 IMG_3698.MOV    7.0   3.0  12:18 PM   [off] with the old set
-04 IMG_3698.MOV    16.0  3.0  ~ ~       [prep] the natural nail
-05 IMG_3709.MOV    0.0   1.9  12:40 PM   [shape] it
-06 IMG_3711.MOV    1.0   2.5  ~ ~       [detail] work
-07 IMG_3713.MOV    0.5   2.5  12:44 PM   [pick] the shade
-08 IMG_3714.MOV    1.3   2.5  12:46 PM   [new] colors just dropped
-09 IMG_3723.MOV    1.5   3.0  2:15 PM    the [result]
-10 IMG_3723.MOV    7.5   3.5  ~ ~        [cat-eye] pink 💗
+01 IMG_3662.MOV    1.8   2.0  11:54 AM   [clock] in
+02 IMG_3693.MOV    7.3   3.0  12:05 PM   she brought [inspo]
+03 IMG_3698.MOV    6.5   2.0  12:18 PM   [off] with the old set
+04 IMG_3698.MOV    12.0  2.0  ~ ~        =
+05 IMG_3698.MOV    17.0  2.0  ~ ~        [prep] the natural nail
+06 IMG_3709.MOV    0.0   1.9  12:40 PM   [shape] it
+07 IMG_3711.MOV    0.5   2.0  ~ ~        [detail] work
+08 IMG_3713.MOV    0.5   2.3  12:44 PM   ready for [Builder Gel]
+09 IMG_3714.MOV    1.3   2.3  12:46 PM   [new] colors just dropped
+10 IMG_3723.MOV    7.0   2.5  2:15 PM    the [result]
+11 IMG_3723.MOV    12.0  2.0  ~ ~        [cat-eye] pink 💗
+12 IMG_3724.JPG    0     2.5  ~ ~        the [final] set ✨

@@ -21,7 +21,8 @@ CSS = f"""<style>
 key = lambda s: re.sub(r"\[(.+?)\]", r'<span class="pk">\1</span>', s)
 
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
-E, t = [CSS], 0.0
+E, t, caps = [CSS], 0.0, []
+INSPO = os.path.join(sys.argv[1], "inspo.jpg")
 HOOK = float(rows[0][3])
 # Hook — hiện đủ từ 0s, đặt nửa dưới để không che mặt. 2 font: Dancing (chữ tay) + Fraunces (đậm); động từ/từ khoá tô hồng.
 E.append(el(-1, HOOK - 0.04, 0, 1020, '<div style="width:1080px;height:900px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))"></div>'))
@@ -36,6 +37,14 @@ for n, src, ss, d, rest in rows:
     if parts[0] != "-":
         ts, cap = " ".join(parts[:2]), " ".join(parts[2:])
         if ts != "~ ~": E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">⏱ {ts}</span></div>', w=1080))
-        E.append(el(t + 0.12, t + d - 0.04, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
+        if cap == "=":  # jump cut: giữ nguyên chữ của cut trước
+            caps[-1][1] = t + d - 0.04
+        else:
+            caps.append([t + 0.12, t + d - 0.04, cap])
+        if src == "IMG_3693.MOV":  # ảnh inspo từ Pinterest
+            E.append(el(t + 0.5, t + d - 0.04, 50, 330, paper(f'<img src="file://{INSPO}" style="width:380px;display:block">'
+                     '<div class="hand" style="text-align:center;margin-top:8px">📌 the inspo</div>'), rot=-4, w=460))
     t += d
+for t0, t1, cap in caps:
+    E.append(el(t0, t1, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
 build(E, [], os.path.join(sys.argv[1], "overlay.html"))
