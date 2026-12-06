@@ -24,3 +24,13 @@ Toàn khung chỉ chỉnh nhẹ: brightness +0.015, saturation 1.06, contrast 1.
 
 ## Âm thanh
 highpass 80Hz → khử ồn → compressor → loudnorm −14 LUFS. Chưa có nhạc nền (chờ chủ kênh gửi nhạc).
+
+## Góp ý chủ kênh (vlog "day in my life" / làm móng)
+- Hook 0–3s **có mặt chủ kênh**; chữ hook hiện đủ từ 0s, đặt nửa dưới để không che mặt.
+- Hook dùng 2 font: chữ nối ("POV: I", "to") = Cormorant Garamond **nghiêng đậm 700** (không dùng nét mảnh, không dùng Dancing quá nặng); động từ/từ khoá = Fraunces 800 + nền tô hồng `#ff5c93`.
+- Mỗi cut 2–3s, chọn khoảnh khắc có hành động. Video ~30s, phần lớn là quy trình làm móng.
+- **Không tăng tốc, không zoom** — quá trình dài thì dùng **jump cut** (nhiều đoạn liên tiếp cùng clip).
+- Chữ trong video to (Fraunces 800 ~104px), căn giữa; mốc giờ thật (lấy từ `creation_time` của clip) căn giữa phía trên. Cut nối tiếp cùng clip thì không lặp mốc giờ.
+- Cảnh inspo: **collage ảnh vuông viền trắng chèn quanh khung** (texture / chất liệu gợi phong cách móng, vd ngọc trai × hoa hồng), không dán ảnh pin của người khác.
+- Cảnh kết quả: chọn khung thấy **đủ cả bộ móng**, không zoom từng ngón; kết thúc bằng ảnh final của bộ móng.
+- Chỉ xuất bản có âm thanh.

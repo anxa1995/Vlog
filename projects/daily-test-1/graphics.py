@@ -5,11 +5,11 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "pipeline", "gfx"))
 from lib import *
 
 PINK = "#ff5c93"
-CG = glob.glob(f"{FONTS}/*cormorant*/**/files/cormorant-garamond-latin-300-italic.woff2", recursive=True)[0]
+CG = glob.glob(f"{FONTS}/*cormorant*/**/files/cormorant-garamond-latin-700-italic.woff2", recursive=True)[0]
 CSS = f"""<style>
-@font-face{{font-family:'Corm';src:url('file://{CG}') format('woff2');font-weight:300;font-style:italic}}
+@font-face{{font-family:'Corm';src:url('file://{CG}') format('woff2');font-weight:700;font-style:italic}}
 .hk{{width:1080px;text-align:center}}
-.hk .s{{font-family:Corm;font-style:italic;font-weight:300;color:#fff;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.45)}}
+.hk .s{{font-family:Corm;font-style:italic;font-weight:700;color:#fff;letter-spacing:1px;text-shadow:0 3px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.6)}}
 .hk .b{{font-family:Fraunces;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.5)}}
 .pk{{position:relative;display:inline-block;z-index:0;padding:0 10px}}
 .pk::before{{content:"";position:absolute;left:0;right:0;bottom:6%;height:58%;background:{PINK};z-index:-1;border-radius:6px;transform:rotate(-1.5deg)}}
@@ -23,6 +23,8 @@ CSS = f"""<style>
   text-shadow:0 2px 10px rgba(0,0,0,.7);white-space:nowrap}}
 .mood .lb{{position:absolute;left:60px;top:0;font-family:Mono;font-weight:500;font-size:34px;color:#2a2620;background:#fbf6ea;
   padding:6px 18px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(-4deg)}}
+.tile{{border:10px solid #fff;box-shadow:0 12px 26px rgba(0,0,0,.35)}}
+.tile img{{display:block}}
 </style>"""
 key = lambda s: re.sub(r"\[(.+?)\]", r'<span class="pk">\1</span>', s)
 
@@ -56,12 +58,12 @@ MOOD = ('<div style="position:relative;width:1000px;height:360px">'
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
 E, t, caps = [CSS], 0.0, []
 HOOK = float(rows[0][3])
-# Hook — hiện đủ từ 0s, nửa dưới để không che mặt. "POV: I" / "to": Cormorant mảnh; từ khoá: Fraunces đậm + tô hồng.
+# Hook — hiện đủ từ 0s, nửa dưới để không che mặt. "POV: I" / "to": Cormorant nghiêng đậm; từ khoá: Fraunces đậm + tô hồng.
 E.append(el(-1, HOOK - 0.04, 0, 1020, '<div style="width:1080px;height:900px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>'))
 E.append(el(-1, HOOK - 0.04, 0, 1150, '<div class="hk">'
-            '<div class="s" style="font-size:84px">POV: I</div>'
+            '<div class="s" style="font-size:100px">POV: I</div>'
             '<div class="b" style="font-size:138px;margin-top:4px"><span class="pk">left</span> <span class="cream">corporate</span></div>'
-            '<div style="margin-top:10px"><span class="s" style="font-size:90px">to&nbsp;</span>'
+            '<div style="margin-top:10px"><span class="s" style="font-size:108px">to&nbsp;</span>'
             '<span class="b pk" style="font-size:128px">do nails</span><span class="s" style="font-size:76px"> 💅</span></div>'
             '</div>', w=1080))
 for n, src, ss, d, rest in rows:
@@ -74,8 +76,12 @@ for n, src, ss, d, rest in rows:
             caps[-1][1] = t + d - 0.04
         else:
             caps.append([t + 0.12, t + d - 0.04, cap])
-        if src == "IMG_3693.MOV":  # moodboard inspo: ngọc trai + hoa hồng
-            E.append(el(t + 0.4, t + d - 0.04, 40, 330, MOOD, rot=0, w=1000))
+        if src == "IMG_3693.MOV":  # collage inspo: ảnh hoa hồng + ngọc trai + vân ngọc trai, chèn quanh khung
+            M = os.path.abspath(os.path.join(sys.argv[1], "mood"))
+            tile = lambda f, sz: f'<div class="tile"><img src="file://{M}/{f}" style="width:{sz}px;height:{sz}px;object-fit:cover"></div>'
+            for k, (f, x, y, sz, r) in enumerate([("t_swirl.jpg", 110, 300, 330, -3), ("t_pearls.jpg", 400, 360, 300, 4),
+                                                  ("t_rose1.jpg", 40, 1470, 340, 3), ("t_rose2.jpg", 330, 1560, 290, -4)]):
+                E.append(el(t + 0.25 + k*0.12, t + d - 0.04, x, y, tile(f, sz), rot=r, w=sz + 20))
     t += d
 for t0, t1, cap in caps:
     E.append(el(t0, t1, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
