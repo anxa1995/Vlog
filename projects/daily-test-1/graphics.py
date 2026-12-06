@@ -1,29 +1,41 @@
-"""Đồ hoạ vlog 'off to do nails'. Chạy: python3 graphics.py <work_dir>"""
-import os, sys
+"""Đồ hoạ vlog 'off to do nails' v2. Chạy: python3 graphics.py <work_dir>"""
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "pipeline", "gfx"))
 from lib import *
 
+PINK = "#ff5c93"
+CSS = f"""<style>
+.hk{{width:1080px;text-align:center}}
+.hk .s{{font-family:Dancing;font-weight:600;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}}
+.hk .b{{font-family:Fraunces;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.5)}}
+.pk{{position:relative;display:inline-block;z-index:0;padding:0 10px}}
+.pk::before{{content:"";position:absolute;left:0;right:0;bottom:6%;height:58%;background:{PINK};z-index:-1;border-radius:6px;transform:rotate(-1.5deg)}}
+.cream{{color:#f8eda0}}
+.ts{{font-family:Mono;font-weight:500;font-size:58px;color:#2a2620;background:rgba(248,228,92,.95);padding:10px 30px;
+  box-shadow:0 6px 14px rgba(0,0,0,.25);display:inline-block}}
+.cp{{font-family:Fraunces;font-weight:800;font-size:104px;line-height:1.05;color:#fff;text-align:center;
+  text-shadow:0 4px 16px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.5);letter-spacing:-1px}}
+.cp .pk{{color:#fff}}
+</style>"""
+key = lambda s: re.sub(r"\[(.+?)\]", r'<span class="pk">\1</span>', s)
+
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
-E, t = [], 0.0
-HOOK = 3.0
-# Hook: hiện đủ ngay từ 0s
-E.append(el(-1, HOOK - 0.05, 0, 0, '<div style="width:1080px;height:760px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))"></div>'))
-E.append(el(-1, HOOK - 0.05, 0, 150, '<div class="hook">'
-            + '<div class="script" style="margin-left:110px;font-size:78px">POV:</div>'
-            + '<div class="title" style="font-size:118px">I left corporate</div>'
-            + '<div class="script" style="text-align:right;margin-right:90px;margin-top:-6px;font-size:84px">…to do nails 💅</div>'
-            + '<div style="text-align:center;margin-top:34px"><span class="label">a day in my life ↓</span></div>'
-            + "</div>", w=1080))
+E, t = [CSS], 0.0
+HOOK = float(rows[0][3])
+# Hook — hiện đủ từ 0s, đặt nửa dưới để không che mặt. 2 font: Dancing (chữ tay) + Fraunces (đậm); động từ/từ khoá tô hồng.
+E.append(el(-1, HOOK - 0.04, 0, 1020, '<div style="width:1080px;height:900px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))"></div>'))
+E.append(el(-1, HOOK - 0.04, 0, 1130, '<div class="hk">'
+            '<div class="s" style="font-size:88px">POV: I</div>'
+            '<div class="b" style="font-size:138px;margin-top:-6px"><span class="pk">left</span> <span class="cream">corporate</span></div>'
+            '<div style="margin-top:6px"><span class="s" style="font-size:96px">to </span>'
+            '<span class="b pk" style="font-size:128px">do nails</span><span class="s" style="font-size:80px"> 💅</span></div>'
+            '</div>', w=1080))
 for n, src, ss, d, rest in rows:
-    d = float(d); ts, cap = (rest.split(None, 2)[:2] if rest.strip() != "-  -" else ("-", "-"))
-    parts = rest.split()
+    d = float(d); parts = rest.split()
     if parts[0] != "-":
-        ts = " ".join(parts[:2]); cap = " ".join(parts[2:])
-        E.append(el(t + 0.05, t + d - 0.05, 60, 130, f'<div class="label lg" style="font-size:54px">⏱ {ts}</div>', rot=-2))
-        E.append(el(t + 0.2, t + d - 0.05, 90, 1380, paper(f'<div class="hand big">{cap}</div>', cls="paper torn", tape=True), rot=-2 if int(n) % 2 else 2, w=None))
+        ts, cap = " ".join(parts[:2]), " ".join(parts[2:])
+        E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">⏱ {ts}</span></div>', w=1080))
+        E.append(el(t + 0.12, t + d - 0.04, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
     t += d
-# Kết
-E.append(el(t - 2.0, t + 1, 0, 300, '<div class="hook"><div class="script" style="text-align:center;font-size:72px">worth leaving</div>'
-            '<div class="title" style="font-size:120px">corporate for</div></div>', w=1080))
 build(E, [], os.path.join(sys.argv[1], "overlay.html"))
