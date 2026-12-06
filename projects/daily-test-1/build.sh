@@ -3,11 +3,13 @@
 set -e
 P="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$P/../.." && pwd)"; W="$ROOT/work/daily"
 mkdir -p "$W/seg" "$W/aud"; rm -f "$W"/seg/* "$W"/aud/*
+# ảnh final: sáng hơn + bớt vàng cam cho khớp tông clip kết quả
+PHOTO_FX="eq=gamma=1.28:brightness=0.03:saturation=0.9,colorbalance=rs=-0.05:bs=0.03:rm=-0.05:gm=0.01:bm=0.07:rh=-0.02:bh=0.03"
 Z="null"  # không zoom / không tăng tốc — chỉ jump cut
 grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
   z=${Z//DUR/$d}
   if [[ $src == *.JPG ]]; then
-    ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t $d -i "$W/src/$src" -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,$z,fps=30" -c:v libx264 -crf 17 -pix_fmt yuv420p "$W/seg/$n.mp4"
+    ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t $d -i "$W/src/$src" -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,$PHOTO_FX,$z,fps=30" -c:v libx264 -crf 17 -pix_fmt yuv420p "$W/seg/$n.mp4"
     ffmpeg -nostdin -v error -y -f lavfi -t $d -i anullsrc=r=48000:cl=stereo -c:a pcm_s16le "$W/aud/$n.wav"; continue
   fi
   w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | tr '\n' ,)
