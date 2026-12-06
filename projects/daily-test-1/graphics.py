@@ -35,7 +35,7 @@ for n, src, ss, d, rest in rows:
     d = float(d); parts = rest.split()
     if parts[0] != "-":
         ts, cap = " ".join(parts[:2]), " ".join(parts[2:])
-        E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">⏱ {ts}</span></div>', w=1080))
+        if ts != "~ ~": E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">⏱ {ts}</span></div>', w=1080))
         E.append(el(t + 0.12, t + d - 0.04, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
     t += d
 build(E, [], os.path.join(sys.argv[1], "overlay.html"))
