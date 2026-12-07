@@ -32,6 +32,6 @@ for k in 0 1 2 3; do node "$ROOT/pipeline/gfx/render.js" "$W/overlay.html" "$W/f
 GR="eq=brightness=0.015:saturation=1.06:contrast=1.03"
 ffmpeg -nostdin -v error -y -i "$W/base.mp4" -framerate 30 -i "$W/frames/f_%05d.png" -i "$W/ambient.wav" \
   -filter_complex "[0:v]$GR[b];[b][1:v]overlay=0:0:format=auto[v];[2:a]highpass=f=80,loudnorm=I=-20:TP=-2:LRA=11[a]" \
-  -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 20 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$W/final.mp4"
+  -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 20 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$W/final.mp4"
 ffmpeg -nostdin -v error -y -i "$W/final.mp4" -vf "fps=1/3,scale=180:-2,tile=8x2" -frames:v 1 "$W/final_sheet.jpg"
 ffprobe -v error -show_entries format=duration,size -of compact "$W/final.mp4"
