@@ -19,7 +19,7 @@ grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
     vf="fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,$z"
   fi
   ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -an -filter_complex "$vf" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -r 30 "$W/seg/$n.mp4"
-  ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -vn -af "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(python3 -c "print($d-0.1)"):d=0.1,apad,atrim=0:$d" -c:a pcm_s16le "$W/aud/$n.wav"
+  ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -vn -map 0:a:0 -af "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(python3 -c "print($d-0.1)"):d=0.1,apad,atrim=0:$d" -c:a pcm_s16le "$W/aud/$n.wav"
 done
 ls "$W"/seg/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > "$W/concat.txt"
 ls "$W"/aud/*.wav | sort | sed "s/^/file '/;s/$/'/" > "$W/aconcat.txt"

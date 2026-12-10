@@ -1,0 +1,15 @@
+# n  src     start dur  timestamp  caption   ([từ khoá] highlight · "=" giữ chữ cut trước · mốc giờ = giờ quay thật)
+00 00.mp4   0.6   3.0  -          -
+01 01.mp4   0.3   2.0  9:14 AM    [heading] out
+02 03.mp4   0.0   2.0  9:19 AM    [drive] to work
+03 05.mp4   0.0   2.0  9:39 AM    [snacks] first
+04 07.mp4   9.5   3.0  2:02 PM    she wants [Christmas lights]
+05 08.mp4   6.0   2.0  2:06 PM    [off] with the old set
+06 08.mp4   30.0  2.0  ~ ~        =
+07 13.mp4   5.0   2.0  3:10 PM    [shape] it
+08 15.mp4   20.0  2.0  3:17 PM    [prep] the cuticles
+09 16.mp4   283   2.0  3:24 PM    [dust] it off
+10 17.mp4   60.0  2.5  3:29 PM    [milky] base
+11 19.mp4   3.0   2.5  4:17 PM    the [result]
+12 22.mp4   2.0   2.0  4:18 PM    [Christmas lights] 🎄
+13 23.jpg   0     2.5  ~ ~        the [final] set ✨
