@@ -1,0 +1,14 @@
+# n  src     start dur  timestamp  caption   (không hiện mốc giờ · [từ khoá] highlight · "=" giữ chữ cut trước)
+00 00.mp4   1.0   3.0  -          -
+01 02.mp4   2.0   2.0  ~ ~        [off] to work
+02 03.mp4   4.0   2.5  ~ ~        [picking] her colors
+03 04.mp4   12.0  3.0  ~ ~        her [inspo]
+04 06.mp4   55.0  2.0  ~ ~        [off] with the old set
+05 09.mp4   30.0  2.0  ~ ~        [base] layer
+06 19.mp4   2.0   2.0  ~ ~        [next] client
+07 23.mp4   1.0   2.0  ~ ~        [chrome] blue 💙
+08 29.mp4   16.0  2.5  ~ ~        [sponge] the red
+09 31.mp4   3.0   2.5  ~ ~        [paint] the flames 🔥
+10 32.mp4   1.0   2.5  ~ ~        the [result]
+11 33.jpg   0     2.0  ~ ~        [Christmas] flames 🎄
+12 38.jpg   0     2.5  ~ ~        her [reaction] 🥹
