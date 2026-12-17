@@ -57,6 +57,7 @@ MOOD = ('<div style="position:relative;width:1000px;height:360px">'
 
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
 E, t, caps = [CSS], 0.0, []
+SETS = {"02": "set 01 · Christmas flames", "17": "set 02 · chrome blue"}
 HOOK = float(rows[0][3])
 # Hook — hiện đủ từ 0s, nửa dưới để không che mặt. "POV: I" / "to": Cormorant nghiêng đậm; từ khoá: Fraunces đậm + tô hồng.
 E.append(el(-1, HOOK - 0.04, 0, 1020, '<div style="width:1080px;height:900px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>'))
@@ -70,6 +71,8 @@ for n, src, ss, d, rest in rows:
     d = float(d); parts = rest.split()
     if parts[0] != "-":
         ts, cap = " ".join(parts[:2]), " ".join(parts[2:])
+        if n in SETS:  # nhãn tách bộ móng
+            E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">{SETS[n]}</span></div>', w=1080))
         if ts != "~ ~":
             E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">⏱ {ts}</span></div>', w=1080))
         if cap == "=":  # jump cut: giữ nguyên chữ của cut trước
