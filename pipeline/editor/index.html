@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sửa vlog 3 & 4</title>
+<meta name="claude:search" content="Trang sửa video dọc ngắn: xem trước video và danh sách từng cut với ảnh nhỏ. Người dùng sửa chữ trên video, hook, thời lượng, điểm bắt đầu, đổi thứ tự hoặc xoá cut rồi lưu lại để dựng lại video. Giống một bảng dựng phim (edit decision list) đơn giản.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#1a1216);--card:light-dark(#fff,#261b20);--ink:light-dark(#2a1c22,#f6e9ee);--mute:light-dark(#8a7079,#b59aa4);--line:light-dark(#f0d9e1,#3a2a31);--pk:#ff5c93;--pk2:light-dark(#ffe0ea,#4a2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--pk);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font:800 22px/1.1 Fraunces,serif;margin:0;flex:1}
+.tabs{display:flex;gap:6px}
+.tabs button{border:2px solid #fff;background:transparent;color:#fff;font:600 15px Inter;padding:8px 16px;border-radius:99px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--pk)}
+main{max-width:900px;margin:0 auto;padding:12px}
+.top{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:520px){.top{grid-template-columns:minmax(0,1fr)}video{max-height:55vh;margin:auto}}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+h2{font:800 18px Fraunces,serif;margin:0 0 8px}
+label{font-size:13px;color:var(--mute);display:block}
+input,textarea,select{font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--pk);outline-offset:1px}
+.hk input{margin-bottom:6px}
+.prev{font:800 20px/1.15 Fraunces,serif;margin-top:2px;min-height:1.2em}
+.prev b{background:var(--pk);color:#fff;padding:0 5px;border-radius:4px;font-weight:800}
+.cut{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.cut:first-of-type{border-top:0}
+.cut img{width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;cursor:pointer;background:#000}
+.cut .no{font:600 12px Inter;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:6px}
+.row>div{flex:1 1 90px}
+.row .sm{flex:0 1 84px}
+.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
+.ck input{width:auto;min-width:18px;min-height:18px}
+.btns{display:flex;gap:4px}
+.btns button,.add{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Inter;cursor:pointer}
+.btns button:hover,.add:hover{border-color:var(--pk)}
+.add{width:100%;margin-top:8px}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--pk);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .tot{flex:1;font-size:14px}
+.save{background:var(--pk);color:#fff;border:0;border-radius:99px;padding:10px 22px;font:600 16px Inter;min-height:44px;cursor:pointer}
+.save:disabled{opacity:.5}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:10px 16px;font:600 14px Inter;min-height:44px;cursor:pointer}
+.msg{font-size:13px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Sửa vlog</h1><div class="tabs" id="tabs"><button data-k="vlog3" aria-pressed="true">Vlog 3</button><button data-k="vlog4" aria-pressed="false">Vlog 4</button></div></header>
+<main>
+  <div class="top">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div>
+      <section class="hk"><h2>Hook (3 giây đầu)</h2>
+        <label for="h0">Dòng 1 (chữ nghiêng nhỏ)</label><input id="h0">
+        <label for="h1">Dòng 2 (chữ đậm lớn)</label><input id="h1">
+        <label for="h2">Dòng 3</label><input id="h2">
+        <div class="prev" id="hprev"></div>
+        <p class="hint">Bọc từ trong [ngoặc vuông] để tô hồng. Video là bản hiện tại; bấm ảnh của một cut để nhảy tới đó.</p>
+      </section>
+      <section><h2>Ghi chú cho Claude</h2>
+        <label for="note">Muốn đổi gì khác (nhạc, màu, thêm cảnh…)</label><textarea id="note" rows="3"></textarea>
+      </section>
+    </div>
+  </div>
+  <section><h2>Các cut</h2><div id="cuts"></div><button class="add" id="add">+ Thêm cut</button></section>
+</main>
+<div class="bar"><div class="tot" id="tot"></div><span class="msg" id="msg">Đang tải…</span><button class="ghost" id="reset">Về bản gốc</button><button class="save" id="save">Lưu thay đổi</button></div>
+
+<script>
+{
+const HOOKS={vlog3:["POV: I","[traded] my 9–5","for [nail art] 💅"],vlog4:["POV: I","[quit] corporate","to [glaze nails] 💅"]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hi=s=>esc(s).replace(/\[(.+?)\]/g,"<b>$1</b>");
+let D=null,key="vlog3",S={},db=null,dirty={};
+
+const fresh=k=>({hook:[...HOOKS[k]],note:"",cuts:D[k].cuts.slice(1).map(c=>({n:c.n,src:c.src,start:c.start,dur:c.dur,cap:c.cap,set:D[k].sets[c.n]||""})),hookCut:{src:D[k].cuts[0].src,start:D[k].cuts[0].start,dur:D[k].cuts[0].dur}});
+const orig=k=>Object.fromEntries(D[k].cuts.map((c,i)=>[c.n,{...c,t:D[k].cuts.slice(0,i).reduce((a,x)=>a+x.dur,0)}]));
+
+function thumb(c){
+  const o=orig(key)[c.n];
+  if(o&&o.src===c.src&&Math.abs(o.start-c.start)<.01)return o.thumb;
+  return (D[key].clips.find(x=>x.src===c.src)||{}).thumb||"";
+}
+function clipOpts(sel){return D[key].clips.map(x=>`<option value="${esc(x.src)}"${x.src===sel?" selected":""}>${esc(x.src)}${x.len?` (${x.len}s)`:" (ảnh)"}</option>`).join("")}
+
+function render(){
+  const s=S[key];
+  for(const i of [0,1,2])$("h"+i).value=s.hook[i]||"";
+  $("hprev").innerHTML=s.hook.map(hi).join("<br>");
+  $("note").value=s.note||"";
+  const v=$("vid"); if(!v.src.endsWith(D[key].video))v.src=D[key].video;
+  $("cuts").innerHTML=s.cuts.map((c,i)=>`
+  <div class="cut" data-i="${i}">
+    <div><img src="${esc(thumb(c))}" alt="cut ${i+1}" data-seek="${i}"><div class="no">#${i+1}</div></div>
+    <div>
+      ${key==="vlog3"?`<label>Nhãn bộ móng (trống = không có)</label><input data-f="set" value="${esc(c.set)}" placeholder="vd: set 01 · Christmas stars">`:""}
+      <label>Chữ trên video</label>
+      <input data-f="cap" value="${esc(c.cap==="="?"":c.cap)}" ${c.cap==="="?"disabled placeholder='(giữ chữ cut trước)'":""}>
+      <div class="prev">${c.cap==="="?"":hi(c.cap)}</div>
+      <label class="ck"><input type="checkbox" data-f="jc" ${c.cap==="="?"checked":""}> Jump cut: giữ chữ của cut trước</label>
+      <div class="row">
+        <div><label>Clip</label><select data-f="src">${clipOpts(c.src)}</select></div>
+        <div class="sm"><label>Bắt đầu (s)</label><input type="number" step="0.1" min="0" data-f="start" value="${c.start}"></div>
+        <div class="sm"><label>Dài (s)</label><input type="number" step="0.1" min="0.5" data-f="dur" value="${c.dur}"></div>
+        <div class="btns"><button data-a="up" aria-label="Lên">↑</button><button data-a="down" aria-label="Xuống">↓</button><button data-a="del" aria-label="Xoá">✕</button></div>
+      </div>
+    </div>
+  </div>`).join("");
+  total();
+}
+function total(){
+  const s=S[key],t=s.hookCut.dur+s.cuts.reduce((a,c)=>a+(+c.dur||0),0);
+  $("tot").textContent=`${s.cuts.length+1} cut · ${t.toFixed(1)} giây`;
+}
+function touch(){dirty[key]=true;$("msg").textContent="Chưa lưu";snap()}
+function snap(){window.claude?.hot?.snapshot?.(()=>({S,key,dirty}))}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;key=b.dataset.k;
+  for(const x of $("tabs").children)x.setAttribute("aria-pressed",x===b);render();$("msg").textContent=dirty[key]?"Chưa lưu":"";snap()});
+for(const i of [0,1,2])$("h"+i).addEventListener("input",e=>{S[key].hook[i]=e.target.value;$("hprev").innerHTML=S[key].hook.map(hi).join("<br>");touch()});
+$("note").addEventListener("input",e=>{S[key].note=e.target.value;touch()});
+$("cuts").addEventListener("input",e=>{
+  const el=e.target,f=el.dataset.f,row=el.closest(".cut");if(!f||!row)return;const c=S[key].cuts[+row.dataset.i];
+  if(f==="cap"){c.cap=el.value;row.querySelector(".prev").innerHTML=hi(el.value)}
+  else if(f==="set")c.set=el.value;
+  else if(f==="start"||f==="dur"){c[f]=Math.max(0,parseFloat(el.value)||0);total()}
+  touch();
+});
+$("cuts").addEventListener("change",e=>{
+  const el=e.target,f=el.dataset.f,row=el.closest(".cut");if(!row)return;const c=S[key].cuts[+row.dataset.i];
+  if(f==="jc"){c.cap=el.checked?"=":"";render();touch()}
+  else if(f==="src"){c.src=el.value;c.start=0;delete c.n;render();touch()}
+});
+$("cuts").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]"),sk=e.target.dataset.seek;
+  if(sk!==undefined){const c=S[key].cuts[+sk],o=c.n&&orig(key)[c.n];if(o){const v=$("vid");v.currentTime=o.t+.05;v.play().catch(()=>{})}return}
+  if(!a)return;const L=S[key].cuts,i=+a.closest(".cut").dataset.i;
+  if(a.dataset.a==="del")L.splice(i,1);
+  if(a.dataset.a==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(a.dataset.a==="down"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+  render();touch();
+});
+$("add").addEventListener("click",()=>{S[key].cuts.push({src:D[key].clips[0].src,start:0,dur:2.5,cap:"",set:""});render();touch();
+  $("cuts").lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"})});
+$("reset").addEventListener("click",()=>{S[key]=fresh(key);render();touch()});
+$("save").addEventListener("click",async()=>{
+  if(!db){$("msg").textContent="Không lưu được ở chế độ này. Hãy mở trang trên claude.ai.";return}
+  $("save").disabled=true;$("msg").textContent="Đang lưu…";
+  try{await db.doc("edits/"+key).set({...S[key],savedAt:new Date().toLocaleString("vi-VN")});dirty[key]=false;
+    $("msg").textContent=`Đã lưu ${key==="vlog3"?"vlog 3":"vlog 4"}. Nhắn Claude “đã sửa” để dựng lại.`}
+  catch(err){$("msg").textContent="Lưu lỗi: "+(err?.message||err)}
+  $("save").disabled=false;snap();
+});
+
+async function start(hot){
+  D=await (await fetch("data.json")).json();
+  if(hot&&hot.S){S=hot.S;key=hot.key||key;dirty=hot.dirty||{}}
+  for(const k of ["vlog3","vlog4"])S[k]=S[k]||fresh(k);
+  for(const x of $("tabs").children)x.setAttribute("aria-pressed",x.dataset.k===key);
+  render();$("msg").textContent="";
+  try{db=await window.claude?.use?.("db")}catch{db=null}
+  if(!db){$("msg").textContent="Chỉ xem (chưa kết nối nơi lưu)";return}
+  const timer=setTimeout(()=>{if($("msg").textContent==="Đang tải bản đã lưu…")$("msg").textContent=""},10000);
+  $("msg").textContent="Đang tải bản đã lưu…";
+  for(const k of ["vlog3","vlog4"]){
+    try{const snp=await db.doc("edits/"+k).get();
+      if(snp.exists&&!dirty[k]){const d={...snp.data()};delete d.savedAt;S[k]=JSON.parse(JSON.stringify(d));if(k===key)render()}
+    }catch{}
+  }
+  clearTimeout(timer);$("msg").textContent=dirty[key]?"Chưa lưu":"";
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
