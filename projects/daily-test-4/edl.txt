@@ -1,19 +1,19 @@
 # n src start dur ts1 ts2 caption   (~ ~ = không mốc giờ; = giữ chữ cut trước; [từ] = tô hồng)
-00 00.mp4   2.6   3.0  -          -
-01 01.mp4   3.0   2.5  ~ ~        [off] to work 🌴
-02 02.mp4   2.8   2.5  ~ ~        client [walks] in
-03 03.mp4   0.0   2.5  ~ ~        [build] the base
-04 05.mp4   1.5   2.5  ~ ~        =
-05 07.mp4   2.0   2.5  ~ ~        [ombré] tips
-06 09.mp4   1.0   2.5  ~ ~        [focus] mode
-07 10.mp4   2.0   2.5  ~ ~        =
-08 12.mp4   0.0   2.0  ~ ~        [blend] the ombré
-09 13.mp4   2.5   2.5  ~ ~        =
-10 16.mp4   1.0   2.5  ~ ~        [top] coat
-11 17.mp4   1.0   2.0  ~ ~        [flash] cure
-12 18.mp4   1.0   2.5  ~ ~        [chrome] powder ✨
-13 20.mp4   2.0   2.5  ~ ~        =
-14 21.mp4   1.0   2.0  ~ ~        =
-15 23.mp4   0.5   3.0  ~ ~        [glazed] pearl ombré
-16 23.mp4   5.0   2.5  ~ ~        =
-17 24.jpg   0     2.5  ~ ~        the [final] set ✨
+00 00.mp4  2.6   3    -          -
+01 01.mp4  3     2.5  ~ ~        [off] to work 🌴
+02 02.mp4  2.8   2.5  ~ ~        my [beautiful] client
+03 03.mp4  0     2.5  ~ ~        [build] the base
+04 05.mp4  1.5   2.5  ~ ~        =
+05 07.mp4  2     2.5  ~ ~        [ombré] tips
+06 09.mp4  1     2.5  ~ ~        [focus] mode
+07 10.mp4  2     2.5  ~ ~        =
+08 12.mp4  0     2    ~ ~        [blend] the ombré
+09 13.mp4  2.5   2.5  ~ ~        =
+10 16.mp4  1     2.5  ~ ~        [top] coat
+11 17.mp4  1     2    ~ ~        [flash] cure
+12 18.mp4  1     2.5  ~ ~        [chrome] powder ✨
+13 20.mp4  2     2.5  ~ ~        =
+14 21.mp4  1     2    ~ ~        =
+15 23.mp4  0.5   3    ~ ~        [glazed] pearl ombré
+16 23.mp4  5     2.5  ~ ~        =
+17 24.jpg  0     2.5  ~ ~        the [final] set ✨
