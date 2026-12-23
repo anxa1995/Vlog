@@ -1,19 +1,18 @@
 # n src start dur ts1 ts2 caption   (~ ~ = không mốc giờ; = giữ chữ cut trước; [từ] = tô hồng)
-00 01.mp4   2.2   3    -          -
-01 00.mp4   1.0   2.5  ~ ~        [morning] drive ☀️
-02 03.mp4   0.5   2    ~ ~        =
-03 06.mp4   2.0   2.5  ~ ~        desert [vibes] 🌴
-04 08.mp4   3.5   2.5  ~ ~        =
-05 10.mp4   0.0   2.5  ~ ~        [made] it
-06 11.jpg   0     2    ~ ~        [morning] selfie 📸
-07 12.mp4   0.5   2.5  ~ ~        [full] house already
-08 13.mp4   0.5   2.5  ~ ~        =
-09 14.mp4   1.0   2.5  ~ ~        [clocked] in 💅
-10 15.mp4   1.0   2    ~ ~        [pedi] station
-11 16.mp4   2.0   2.5  ~ ~        =
-12 17.mp4   1.0   2.5  ~ ~        =
-13 18.mp4   1.0   2.5  ~ ~        [back] to it
-14 19.mp4   0.2   1.7  ~ ~        [pink] polish 💗
-15 20.mp4   0.3   2.5  ~ ~        =
-16 20.mp4   2.5   2    ~ ~        =
-17 13.mp4   3.5   2.5  ~ ~        [productive] day ✅
+00 01.mp4  2.2   3    -          -
+01 00.mp4  1     2.5  ~ ~        [morning] drive ☀️
+02 03.mp4  0.5   2    ~ ~        =
+03 06.mp4  2     2.5  ~ ~        desert [vibes] 🌴
+04 10.mp4  0     2.5  ~ ~        [made] it
+05 11.jpg  0     2    ~ ~        [morning] selfie 📸
+06 12.mp4  0.5   2.5  ~ ~        [full] house already
+07 13.mp4  0.5   2.5  ~ ~        =
+08 14.mp4  1     2.5  ~ ~        [clocked] in 💅
+09 15.mp4  1     2    ~ ~        [pedi] station
+10 16.mp4  2     2.5  ~ ~        =
+11 17.mp4  1     2.5  ~ ~        =
+12 18.mp4  1     2.5  ~ ~        [back] to it
+13 19.mp4  0.2   1.7  ~ ~        =
+14 20.mp4  0.3   2.5  ~ ~        =
+15 20.mp4  2.5   2    ~ ~        =
+16 13.mp4  3.5   2.5  ~ ~        [productive] day ✅

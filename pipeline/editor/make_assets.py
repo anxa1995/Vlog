@@ -26,8 +26,8 @@ for spec in sys.argv[2:]:
         clips.append({"src": f, "len": round(L, 2), "thumb": f"{key}/clip_{b}.jpg"})
     g = open(os.path.join(proj, "graphics.py")).read()
     sets = dict(re.findall(r'"(\d\d)": "([^"]+)"', (re.search(r"SETS = \{(.*?)\}", g) or [None, ""])[1]))
-    ff("-i", os.path.join(work, "final.mp4"), "-vf", "scale=432:768", "-c:v", "libx264", "-preset", "slow", "-crf", "30",
-       "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", f"{d}/preview.mp4")
+    ff("-i", os.path.join(work, "final.mp4"), "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-maxrate", "3M", "-bufsize", "6M",
+       "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"{d}/preview.mp4")
     data[key] = {"cuts": cuts, "clips": clips, "sets": sets, "video": f"{key}/preview.mp4", "length": round(t, 2)}
 json.dump(data, open(os.path.join(out, "data.json"), "w"), ensure_ascii=False)
 print({k: (len(v["cuts"]), len(v["clips"]), v["sets"]) for k, v in data.items()})
