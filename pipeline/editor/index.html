@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sửa vlog 3 & 4</title>
+<title>Sửa vlog 3, 4 & 5</title>
 <meta name="claude:search" content="Trang sửa video dọc ngắn: xem trước video và danh sách từng cut với ảnh nhỏ. Người dùng sửa chữ trên video, hook, thời lượng, điểm bắt đầu, đổi thứ tự hoặc xoá cut rồi lưu lại để dựng lại video. Giống một bảng dựng phim (edit decision list) đơn giản.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
 </style>
 </head>
 <body>
-<header><h1>Sửa vlog</h1><div class="tabs" id="tabs"><button data-k="vlog3" aria-pressed="true">Vlog 3</button><button data-k="vlog4" aria-pressed="false">Vlog 4</button></div></header>
+<header><h1>Sửa vlog</h1><div class="tabs" id="tabs"><button data-k="vlog3" aria-pressed="true">Vlog 3</button><button data-k="vlog4" aria-pressed="false">Vlog 4</button><button data-k="vlog5" aria-pressed="false">Vlog 5</button></div></header>
 <main>
   <div class="top">
     <video id="vid" controls playsinline preload="metadata"></video>
@@ -76,7 +76,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
 
 <script>
 {
-const HOOKS={vlog3:["POV: I","[traded] my 9–5","for [nail art] 💅"],vlog4:["POV: I","[quit] corporate","to [glaze nails] 💅"]};
+const HOOKS={vlog3:["POV: I","[traded] my 9–5","for [nail art] 💅"],vlog4:["POV: I","[quit] corporate","to [glaze nails] 💅"],vlog5:["POV: a","[productive] day","at the [nail shop] 💅"]};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hi=s=>esc(s).replace(/\[(.+?)\]/g,"<b>$1</b>");
@@ -156,7 +156,7 @@ $("save").addEventListener("click",async()=>{
   if(!db){$("msg").textContent="Không lưu được ở chế độ này. Hãy mở trang trên claude.ai.";return}
   $("save").disabled=true;$("msg").textContent="Đang lưu…";
   try{await db.doc("edits/"+key).set({...S[key],savedAt:new Date().toLocaleString("vi-VN")});dirty[key]=false;
-    $("msg").textContent=`Đã lưu ${key==="vlog3"?"vlog 3":"vlog 4"}. Nhắn Claude “đã sửa” để dựng lại.`}
+    $("msg").textContent=`Đã lưu ${key.replace("vlog","vlog ")}. Nhắn Claude “đã sửa” để dựng lại.`}
   catch(err){$("msg").textContent="Lưu lỗi: "+(err?.message||err)}
   $("save").disabled=false;snap();
 });
@@ -164,14 +164,14 @@ $("save").addEventListener("click",async()=>{
 async function start(hot){
   D=await (await fetch("data.json")).json();
   if(hot&&hot.S){S=hot.S;key=hot.key||key;dirty=hot.dirty||{}}
-  for(const k of ["vlog3","vlog4"])S[k]=S[k]||fresh(k);
+  for(const k of ["vlog3","vlog4","vlog5"])S[k]=S[k]||fresh(k);
   for(const x of $("tabs").children)x.setAttribute("aria-pressed",x.dataset.k===key);
   render();$("msg").textContent="";
   try{db=await window.claude?.use?.("db")}catch{db=null}
   if(!db){$("msg").textContent="Chỉ xem (chưa kết nối nơi lưu)";return}
   const timer=setTimeout(()=>{if($("msg").textContent==="Đang tải bản đã lưu…")$("msg").textContent=""},10000);
   $("msg").textContent="Đang tải bản đã lưu…";
-  for(const k of ["vlog3","vlog4"]){
+  for(const k of ["vlog3","vlog4","vlog5"]){
     try{const snp=await db.doc("edits/"+k).get();
       if(snp.exists&&!dirty[k]){const d={...snp.data()};delete d.savedAt;S[k]=JSON.parse(JSON.stringify(d));if(k===key)render()}
     }catch{}
