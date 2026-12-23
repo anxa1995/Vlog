@@ -1,7 +1,7 @@
 # n src start dur ts1 ts2 caption   (~ ~ = không mốc giờ; = giữ chữ cut trước; [từ] = tô hồng)
 00 01.mp4  2.2   3    -          -
 01 00.mp4  1     2.5  ~ ~        [morning] drive ☀️
-02 03.mp4  0.5   2    ~ ~        =
+02 02.mp4  0.5   2    ~ ~        =
 03 06.mp4  2     2.5  ~ ~        desert [vibes] 🌴
 04 10.mp4  0     2.5  ~ ~        [made] it
 05 11.jpg  0     2    ~ ~        [morning] selfie 📸
@@ -17,3 +17,4 @@
 15 20.mp4  2.5   2    ~ ~        =
 16 13.mp4  3.5   2.5  ~ ~        [productive] day ✅
 17 10.mp4  3.3   1.7  ~ ~        =
+18 21.mp4  0.05  3.5  ~ ~        =
