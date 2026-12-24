@@ -9,7 +9,12 @@ Z="null"  # không zoom / không tăng tốc — chỉ jump cut
 grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
   z=${Z//DUR/$d}
   if [[ $src == *.JPG || $src == *.jpg ]]; then
-    ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t $d -i "$W/src/$src" -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$PHOTO_FX,$z,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p "$W/seg/$n.mp4"
+    if [[ $(python3 -c "from PIL import Image;im=Image.open('$W/src/$src');w,h=im.size;o=im.getexif().get(274,1);print(1 if (w>h)!=(o in (5,6,7,8)) else 0)") == 1 ]]; then  # ảnh ngang: hiện cả bộ móng, nền mờ
+      pvf="split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,boxblur=30:2,eq=brightness=-0.06[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,$PHOTO_FX,$z,fps=30"
+    else
+      pvf="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$PHOTO_FX,$z,fps=30"
+    fi
+    ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t $d -i "$W/src/$src" -filter_complex "$pvf" -c:v libx264 -crf 14 -pix_fmt yuv420p "$W/seg/$n.mp4"
     ffmpeg -nostdin -v error -y -f lavfi -t $d -i anullsrc=r=48000:cl=stereo -c:a pcm_s16le "$W/aud/$n.wav"; continue
   fi
   w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | tr '\n' ,)
