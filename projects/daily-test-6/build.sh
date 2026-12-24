@@ -1,0 +1,37 @@
+#!/bin/bash
+# Dựng vlog: bash projects/daily-test-6/build.sh  (source ở work/daily6/src)
+set -e
+P="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$P/../.." && pwd)"; W="$ROOT/work/daily6"
+mkdir -p "$W/seg" "$W/aud"; rm -f "$W"/seg/* "$W"/aud/*
+# ảnh final: sáng hơn + bớt vàng cam cho khớp tông clip kết quả
+PHOTO_FX="eq=gamma=1.12:brightness=0.02:saturation=0.97"
+Z="null"  # không zoom / không tăng tốc — chỉ jump cut
+grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
+  z=${Z//DUR/$d}
+  if [[ $src == *.JPG || $src == *.jpg ]]; then
+    ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t $d -i "$W/src/$src" -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$PHOTO_FX,$z,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p "$W/seg/$n.mp4"
+    ffmpeg -nostdin -v error -y -f lavfi -t $d -i anullsrc=r=48000:cl=stereo -c:a pcm_s16le "$W/aud/$n.wav"; continue
+  fi
+  w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | tr '\n' ,)
+  if [[ $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | python3 -c "import sys;v=[x for x in sys.stdin.read().replace(chr(10),',').split(',') if x];w,h=int(v[0]),int(v[1]);r=abs(int(v[2])) if len(v)>2 else 0;print(1 if (w>h)!=(r in (90,270)) else 0)") == 1 ]]; then  # clip ngang  # clip ngang: nền mờ + khung giữa
+    vf="split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,boxblur=30:2,eq=brightness=-0.06[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,$z,fps=30"
+  else
+    vf="fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$z"
+  fi
+  ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -an -filter_complex "$vf" -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p -r 30 "$W/seg/$n.mp4"
+  ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -vn -map 0:a:0 -af "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(python3 -c "print($d-0.1)"):d=0.1,apad,atrim=0:$d" -c:a pcm_s16le "$W/aud/$n.wav"
+done
+ls "$W"/seg/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > "$W/concat.txt"
+ls "$W"/aud/*.wav | sort | sed "s/^/file '/;s/$/'/" > "$W/aconcat.txt"
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$W/concat.txt" -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p "$W/base.mp4"
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$W/aconcat.txt" -c copy "$W/ambient.wav"
+DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/base.mp4"); echo "base $DUR s"
+python3 "$P/graphics.py" "$W"
+rm -rf "$W/frames"; mkdir -p "$W/frames"; N=$(python3 -c "import math;print(math.ceil($DUR*30))")
+for k in 0 1 2 3; do node "$ROOT/pipeline/gfx/render.js" "$W/overlay.html" "$W/frames" 30 $((k*N/4)) $(((k+1)*N/4)) & done; wait
+GR="eq=brightness=0.015:saturation=1.06:contrast=1.03"
+ffmpeg -nostdin -v error -y -i "$W/base.mp4" -framerate 30 -i "$W/frames/f_%05d.png" -i "$W/ambient.wav" \
+  -filter_complex "[0:v]$GR[b];[b][1:v]overlay=0:0:format=auto[v];[2:a]highpass=f=80,loudnorm=I=-20:TP=-2:LRA=11[a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 17 -maxrate 16M -bufsize 32M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$W/final.mp4"
+ffmpeg -nostdin -v error -y -i "$W/final.mp4" -vf "fps=1/3,scale=180:-2,tile=8x2" -frames:v 1 "$W/final_sheet.jpg"
+ffprobe -v error -show_entries format=duration,size -of compact "$W/final.mp4"
