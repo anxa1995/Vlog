@@ -1,7 +1,7 @@
 # n src start dur ts1 ts2 caption   (~ ~ = không mốc giờ; = giữ chữ cut trước; [từ] = tô hồng)
 00 00.mp4  0.8   3    -          -
 01 02.mp4  0.5   2    ~ ~        [morning] drive ☀️
-02 04.mp4  0.5   2.5  ~ ~        [holiday] mode 🎁  ( ignore my sunny face)
+02 03.mp4  0.8   2.5  ~ ~        [holiday] mode 🎁
 03 05.jpg  0     1.8  ~ ~        [coffee] run first 🧋
 04 10.mp4  2     2.5  ~ ~        [bye] lights!!
 05 11.mp4  9     2    ~ ~        [prep] work
