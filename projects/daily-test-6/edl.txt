@@ -20,7 +20,7 @@
 18 62.jpg  0     2    ~ ~        =
 19 68.mp4  1     2    ~ ~        [next] up
 20 69.mp4  5     2    ~ ~        [prep] work
-21 71.mp4  1     2    ~ ~        [copper] cat-eye 🧡
+21 71.mp4  1     2    ~ ~        [gingerbread] cat-eye 🧡
 22 72.mp4  2     2    ~ ~        =
 23 74.mp4  4     2.5  ~ ~        the [result] ✨
 24 76.jpg  0     1.5  ~ ~        =

@@ -57,7 +57,7 @@ MOOD = ('<div style="position:relative;width:1000px;height:360px">'
 
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
 E, t, caps = [CSS], 0.0, []
-SETS = {"04": "set 01 · Christmas art", "19": "set 02 · copper cat-eye", "25": "set 03 · silver chrome"}
+SETS = {"04": "set 01 · Christmas art", "19": "set 02 · gingerbread cat-eye", "25": "set 03 · silver chrome"}
 HOOK = float(rows[0][3])
 # Hook — hiện đủ từ 0s, nửa dưới để không che mặt. "POV: I" / "to": Cormorant nghiêng đậm; từ khoá: Fraunces đậm + tô hồng.
 E.append(el(-1, HOOK - 0.04, 0, 1020, '<div style="width:1080px;height:900px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))"></div>'))
