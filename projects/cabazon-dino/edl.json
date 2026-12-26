@@ -48,7 +48,7 @@
    "src": "13.mp4",
    "start": 0.2,
    "dur": 1.9,
-   "cap": ""
+   "cap": "Leaving with T-Rex!"
   },
   {
    "src": "15.mp4",
@@ -151,12 +151,6 @@
    "start": 0.0,
    "dur": 1.9,
    "cap": "made it to the teeth"
-  },
-  {
-   "src": "57.mp4",
-   "start": 2.6,
-   "dur": 2.4,
-   "cap": "found treasure"
   },
   {
    "src": "59.jpg",
