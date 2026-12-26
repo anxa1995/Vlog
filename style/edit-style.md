@@ -35,3 +35,8 @@ highpass 80Hz → khử ồn → compressor → loudnorm −14 LUFS. Chưa có n
 - Cảnh kết quả: chọn khung thấy **đủ cả bộ móng**, không zoom từng ngón; kết thúc bằng ảnh final của bộ móng.
 - Chỉ xuất bản có âm thanh.
 - Ảnh final: chỉnh sáng + bớt vàng cam cho khớp tông clip (eq gamma 1.28, colorbalance thêm xanh lam ở vùng giữa).
+
+## Góp ý chủ kênh (video gia đình / đi chơi, vd Cabazon Dinosaurs)
+- **Đơn giản, vui, đáng nhớ, không giống AI làm**: cắt thẳng, không zoom, không hiệu ứng; chữ viết tay trắng nhỏ (Patrick Hand), ít chữ, giọng nói chuyện.
+- Giữ **tiếng thật** của clip (cân mức từng clip) + nhạc nền vui nhẹ dưới tiếng thật. Nhạc mặc định: "Monkeys Spinning Monkeys" (Kevin MacLeod, CC BY 4.0, phải ghi nguồn trong caption đăng).
+- Luôn kèm trang edit để xem trước: `projects/cabazon-dino/panel.html` (lưu ở db `edits/current`, chép vào `edl.json` rồi chạy `build.py`).

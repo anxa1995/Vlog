@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabazon dino video</title>
+<meta name="claude:search" content="Edit panel for a short vertical family video of a day at the Cabazon Dinosaurs. Shows a phone-shaped player next to a list of cuts. The person changes captions, order, trims, clips, music and volume, sees the result play live, then saves the edits for a final render. Like a small storyboard video editor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f1c);--ink:light-dark(#2b1029,#f8eaf6);--mute:light-dark(#6d5069,#c3a5bf);--line:light-dark(#e6d3e3,#48304a);--field:light-dark(#fbf4fa,#2b1829);--dino:#8d2c86;--red:#c8202c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(230px,38%) minmax(0,1fr);max-width:1120px;margin:auto}
+aside{background:var(--dino);color:#fff;padding:16px;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;align-items:center}
+h1{font:400 32px/1.05 "Patrick Hand",cursive;margin:0;align-self:stretch}
+h2{font:700 19px/1.2 Figtree,sans-serif;margin:0 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;align-self:stretch;background:#0003;border-radius:10px;padding:3px}
+.seg button{background:none;border:0;color:#fff;border-radius:8px;min-height:40px}
+.seg [aria-pressed=true]{background:#fff;color:#5f1a5a}
+.fit{flex:1;min-height:0;align-self:stretch;container-type:size;display:grid;place-items:center}
+.stage{position:relative;width:min(100cqw,56.25cqh);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;container-type:inline-size;cursor:pointer}
+.stage>video,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.stage>.on{opacity:1}
+.stage>img.wide{object-fit:contain}
+#cap{position:absolute;left:8.3%;right:8.3%;bottom:22.4%;text-align:center;font:400 8.15cqw/1.05 "Patrick Hand",cursive;color:#fff;text-wrap:balance;text-shadow:0 1px 3px #000a,0 1px 9px #0008;pointer-events:none}
+#cap.hook{bottom:17.2%;font-size:12.2cqw;white-space:pre-line}
+#big{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:#fffe;padding:0;display:grid;place-items:center}
+#big svg{width:30px;fill:#8d2c86;margin-left:5px}
+.ctl{display:flex;gap:10px;align-items:center;align-self:stretch}
+.ctl button{background:#fff;color:#5f1a5a;border:0;min-width:76px}
+#bar{flex:1;accent-color:#fff}
+#clock{font-variant-numeric:tabular-nums;font-size:14px}
+button{font:600 15px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:0 12px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+article{padding:16px 16px 110px}
+section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=number],textarea,select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--dino)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+#cuts{list-style:none;margin:0;padding:0}
+#cuts li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#cuts li.now .pic{outline:4px solid var(--red)}
+.pic{padding:0;border:0;width:74px;height:131px;border-radius:8px;overflow:hidden;position:relative;background:#000}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;left:4px;top:4px;background:#000a;color:#fff;border-radius:6px;padding:0 6px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}
+.row label{width:82px}
+.row span{display:flex;gap:4px;margin-left:auto}
+.row span button{width:44px;padding:0;font-size:18px}
+.keep{display:flex;gap:8px;align-items:center;min-height:32px}
+.keep input{width:20px;height:20px;accent-color:var(--dino)}
+#pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:12px}
+#pick button{padding:0;border:0;height:auto;aspect-ratio:9/16;overflow:hidden;position:relative;background:#000}
+#pick img{width:100%;height:100%;object-fit:cover;display:block}
+#pick i{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font:600 13px Figtree;border-radius:6px;padding:1px 6px}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:5;pointer-events:none}
+footer>div{max-width:1120px;margin:auto;display:flex;justify-content:flex-end}
+.save{pointer-events:auto;width:62%;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#msg{flex:1 1 120px;font-size:14px;color:var(--mute)}
+#save{background:var(--red);color:#fff;border:0;padding:0 20px}
+@media(max-width:640px){main{display:block}aside{height:62vh;height:62dvh;z-index:4;padding:10px 16px;gap:8px}h1{font-size:24px}.save{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+  <h1>Christmas Eve with the dinosaurs</h1>
+  <div class="seg"><button id="mLive" aria-pressed="true">Live edit</button><button id="mFinal" aria-pressed="false">Finished video</button></div>
+  <div class="fit"><div class="stage" id="stage">
+    <video id="va" playsinline preload="auto"></video><video id="vb" playsinline preload="auto"></video><img id="ph" alt="">
+    <div id="cap"></div>
+    <button id="big" aria-label="Play"><svg viewBox="0 0 24 28"><path d="M0 0l24 14L0 28z"/></svg></button>
+  </div>
+  <video id="fin" class="stage" controls playsinline preload="metadata" src="final.mp4" hidden></video></div>
+  <div class="ctl" id="ctl"><button id="play">Play</button><input type="range" id="bar" min="0" max="50" step="0.05" value="0" aria-label="Position"><span id="clock">0:00</span></div>
+</aside>
+<article>
+  <section><h2>Opening title</h2><div class="two">
+    <label>Line 1<input type="text" id="h0"></label><label>Line 2<input type="text" id="h1"></label></div></section>
+  <section><h2>Sound</h2><div class="two">
+    <label>Music<select id="music"><option value="monkeys">Monkeys Spinning Monkeys</option><option value="carefree">Carefree</option><option value="none">No music</option></select></label>
+    <label><span>Music volume <span id="mvT"></span></span><input type="range" id="musicVol" min="0" max="100"></label>
+    <label><span>Real sound volume <span id="rvT"></span></span><input type="range" id="realVol" min="0" max="100"></label></div>
+    <p class="hint">Pick "No music" if you'd rather add a trending song inside TikTok or Instagram. On iPhone, the volume sliders are only heard after the final render.</p></section>
+  <section><h2>Cuts</h2><p class="hint" style="margin:0 0 10px">Tap a picture to play from there.</p><ol id="cuts"></ol>
+    <button id="add" aria-expanded="false">Add a clip or photo</button><div id="pick" hidden></div></section>
+  <section><h2>Text for your post</h2>
+    <label>Edit it, then copy<textarea id="post" rows="6"></textarea></label><div class="row"><button id="copy">Copy text</button></div>
+    <p class="hint">Keep the music credit line if you post with this music. The license asks for it.</p></section>
+  <section style="border:0"><h2>Anything else?</h2><label>Note for Claude<textarea id="note" rows="3" placeholder="For example: make it shorter, bigger text"></textarea></label></section>
+</article>
+</main>
+<footer><div><div class="save"><span id="msg" role="status">Loading…</span><button id="undo" disabled>Undo</button><button id="reset">Start over</button><button id="save" disabled>Save edits</button></div></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),copy=o=>JSON.parse(JSON.stringify(o));
+const post=()=>"Christmas Eve with the dinosaurs 🦖🎄 Cabazon, CA\n\n#cabazondinosaurs #familyday #toddlerlife #christmaseve"+(E.music==="none"?"":`\n\nMusic: "${E.music==="carefree"?"Carefree":"Monkeys Spinning Monkeys"}" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 creativecommons.org/licenses/by/4.0/`);
+let clips=[],byS={},orig,E,hist=[],dirty=false,db=null,ready=false;
+const isPh=c=>c.src.endsWith(".jpg"),total=()=>E.cuts.reduce((a,c)=>a+c.dur,0),at=i=>E.cuts.slice(0,i).reduce((a,c)=>a+c.dur,0);
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+
+// ---- live player: two videos swap so the next cut is ready before it is needed
+const V=[$("va"),$("vb")],mus=new Audio(),blobs={};let act=0,cur=0,off=0,playing=false,last=0,run=0;
+const load=s=>blobs[s]??=fetch("clip/"+s).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete blobs[s];throw e});
+function capAt(i){if(i===0&&E.hook.some(Boolean))return[E.hook.filter(Boolean).join("\n"),1];
+  let j=i;while(j>0&&E.cuts[j].cap==="=")j--;const c=E.cuts[j].cap;return[j===0&&i>0&&E.hook.some(Boolean)?"":c==="="?"":c,0]}
+function vols(){for(const v of V)v.volume=E.realVol/100;mus.volume=E.musicVol/100}
+async function prep(v,c){const u=await load(c.src);if(v.dataset.s!==c.src){v.dataset.s=c.src;v.src=u;await new Promise(r=>{v.onloadeddata=v.onerror=r})}
+  if(Math.abs(v.currentTime-c.start)>.04){v.currentTime=Math.min(c.start,Math.max(0,(byS[c.src]?.len||99)-.05));await new Promise(r=>{v.onseeked=r;setTimeout(r,1500)})}}
+async function show(i,o=0){
+  const my=++run;cur=Math.max(0,Math.min(i,E.cuts.length-1));off=o;const c=E.cuts[cur];if(!c)return;busy=true;
+  const [t,h]=capAt(cur);
+  if(isPh(c)){const u=await load(c.src).catch(()=>"");if(my!==run)return;$("ph").src=u;$("ph").className="on"+(c.src==="53.jpg"?" wide":"");for(const v of V){v.pause();v.classList.remove("on")}}
+  else{const n=1-act;await prep(V[n],{...c,start:c.start+o}).catch(()=>{});if(my!==run)return;act=n;V[n].classList.add("on");V[1-n].classList.remove("on");V[1-n].pause();$("ph").className="";if(playing)V[n].play().catch(()=>{})}
+  $("cap").textContent=t;$("cap").className=h?"hook":"";
+  document.querySelectorAll("#cuts li").forEach((l,k)=>l.classList.toggle("now",k===cur));
+  last=performance.now();busy=false;pos();
+  for(const k of [1,2]){const x=E.cuts[cur+k];if(x)load(x.src).then(()=>{if(k===1&&my===run&&!isPh(x))prep(V[1-act],x).catch(()=>{})}).catch(()=>{})}
+}
+let busy=false;
+function pos(){const t=at(cur)+off;$("bar").max=total();$("bar").value=t;$("clock").textContent=fmt(t)+" / "+fmt(total())}
+function tick(n){if(!playing)return;
+  if(!busy){off+=(n-last)/1000;last=n;const c=E.cuts[cur];
+    if(off>=c.dur){if(cur+1<E.cuts.length)show(cur+1);else{stop();show(0);return}}else pos();
+    const w=at(cur)+off;if(!mus.paused&&Math.abs(mus.currentTime-w)>.6)mus.currentTime=w}
+  requestAnimationFrame(tick)}
+function start(){if(!E.cuts.length)return;playing=true;vols();if(E.music!=="none"){mus.currentTime=at(cur)+off;mus.play().catch(()=>{})}
+  if(!isPh(E.cuts[cur]))V[act].play().catch(()=>{});last=performance.now();$("play").textContent="Pause";$("big").hidden=true;requestAnimationFrame(tick)}
+function stop(){playing=false;mus.pause();for(const v of V)v.pause();$("play").textContent="Play";$("big").hidden=false}
+const toggle=()=>playing?stop():start();
+$("play").onclick=toggle;$("stage").onclick=toggle;
+$("bar").oninput=e=>{let t=+e.target.value,i=0;while(i<E.cuts.length-1&&t>=E.cuts[i].dur){t-=E.cuts[i].dur;i++}stop();show(i,t)};
+function setMusic(){if(E.music!=="none"){const f=E.music+".mp3";if(!mus.src.endsWith(f))load2(f)}else{mus.pause();mus.removeAttribute("src")}}
+function load2(f){mus.src=f;if(playing){mus.currentTime=at(cur)+off;mus.play().catch(()=>{})}}
+function mode(f){stop();$("fin").pause();$("fin").hidden=!f;$("stage").hidden=f;$("ctl").hidden=f;$("mFinal").setAttribute("aria-pressed",f);$("mLive").setAttribute("aria-pressed",!f)}
+$("mFinal").onclick=()=>mode(true);$("mLive").onclick=()=>mode(false);
+
+// ---- editing
+let lastKey="";
+function mark(key,fn){if(!key||key!==lastKey){hist.push(copy(E));if(hist.length>80)hist.shift()}lastKey=key||"";fn();dirty=true;$("undo").disabled=false;$("msg").textContent=E.cuts.length+" cuts, "+total().toFixed(0)+" s. Not saved yet";snap()}
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({E,dirty}));
+function draw(){
+  $("h0").value=E.hook[0]||"";$("h1").value=E.hook[1]||"";$("music").value=E.music;$("musicVol").value=E.musicVol;$("realVol").value=E.realVol;$("mvT").textContent=E.musicVol+"%";$("rvT").textContent=E.realVol+"%";$("note").value=E.note||"";$("post").value=E.post??post();
+  $("cuts").innerHTML=E.cuts.map((c,i)=>{const k=c.cap==="=",p=isPh(c),n=i+1;return `<li data-i="${i}"><button class="pic" data-a="go" aria-label="Play from cut ${n}"><img src="th/${esc(c.src.slice(0,2))}.jpg" alt="" loading="lazy"><b>${n}</b></button><div>
+  ${i===0?`<p class="hint" style="margin:0">Shows the opening title</p>`:`<label>Caption<input type="text" id="c${i}" data-f="cap" value="${k?"":esc(c.cap)}" placeholder="${k?"Same as the cut before":"No text"}" ${k?"disabled":""}></label><label class="keep"><input type="checkbox" id="k${i}" data-f="keep" ${k?"checked":""}>Keep the caption before it</label>`}
+  <div class="row">${p?"":`<label>Start (s)<input type="number" id="s${i}" data-f="start" step="0.1" min="0" max="${byS[c.src]?.len||99}" value="${esc(c.start)}"></label>`}<label>Length (s)<input type="number" id="d${i}" data-f="dur" step="0.1" min="0.4" value="${esc(c.dur)}"></label>
+  <span><button data-a="up" aria-label="Move cut ${n} up" ${i?"":"disabled"}>↑</button><button data-a="down" aria-label="Move cut ${n} down" ${i<E.cuts.length-1?"":"disabled"}>↓</button><button data-a="del" aria-label="Remove cut ${n}" ${E.cuts.length>1?"":"disabled"}>✕</button></span></div></div></li>`}).join("");
+  setMusic();vols();
+}
+const redo=i=>{stop();draw();show(i)};
+$("h0").oninput=$("h1").oninput=e=>{mark(e.target.id,()=>E.hook[+e.target.id[1]]=e.target.value);if(cur)stop();show(0)};
+$("note").oninput=e=>mark("note",()=>E.note=e.target.value);
+$("post").oninput=e=>mark("post",()=>E.post=e.target.value);
+$("music").onchange=e=>{mark("",()=>E.music=e.target.value);if(E.post==null)$("post").value=post();setMusic();vols()};
+for(const f of ["musicVol","realVol"])$(f).oninput=e=>{mark(f,()=>E[f]=+e.target.value);$("mvT").textContent=E.musicVol+"%";$("rvT").textContent=E.realVol+"%";vols()};
+$("cuts").oninput=e=>{const f=e.target.dataset.f,i=+e.target.closest("li").dataset.i;if(f==="cap"){mark("cap"+i,()=>E.cuts[i].cap=e.target.value==="="?"":e.target.value);stop();const [t,h]=capAt(i);if(cur!==i)show(i);else{$("cap").textContent=t;$("cap").className=h?"hook":""}}};
+$("cuts").onchange=e=>{const f=e.target.dataset.f,i=+e.target.closest("li").dataset.i,c=E.cuts[i];if(f==="keep"){mark("",()=>c.cap=e.target.checked?"=":"");redo(i)}
+  if(f==="start"||f==="dur"){const L=byS[c.src]?.len||0;mark("",()=>{let v=Math.round((parseFloat(e.target.value)||0)*100)/100;
+    if(f==="start"){c.start=Math.max(0,Math.min(v,L-.4));if(c.start+c.dur>L)c.dur=L-c.start}else c.dur=Math.max(.4,isPh(c)?Math.min(v,10):Math.min(v,L-c.start));
+    c.start=Math.round(c.start*100)/100;c.dur=Math.round(c.dur*100)/100});redo(i)}};
+$("cuts").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const i=+b.closest("li").dataset.i,a=b.dataset.a,L=E.cuts;
+  if(a==="go"){mode(false);show(i).then(()=>{if(!playing)start()});return}
+  mark("",()=>{if(a==="del")L.splice(i,1);else{const j=a==="up"?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}});redo(a==="up"?i-1:a==="down"?i+1:Math.min(i,L.length-1))};
+$("add").onclick=()=>{const p=$("pick");p.hidden=!p.hidden;$("add").setAttribute("aria-expanded",!p.hidden);$("add").textContent=p.hidden?"Add a clip or photo":"Close";
+  p.innerHTML=clips.map(c=>`<button data-s="${esc(c.src)}" aria-label="Add ${esc(c.src)}"><img src="th/${esc(c.src.slice(0,2))}.jpg" alt="" loading="lazy"><i>${c.len?c.len.toFixed(1)+"s":"photo"}</i></button>`).join("")};
+$("pick").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.s,L=byS[s].len;
+  let i=E.cuts.length;while(i>1&&E.cuts[i-1].src>s)i--; // lands in the order it was filmed
+  mark("",()=>E.cuts.splice(i,0,{src:s,start:0,dur:L?Math.min(2,L):1.5,cap:""}));$("add").click();redo(i);$("cuts").children[i].scrollIntoView({block:"center"})};
+$("undo").onclick=()=>{if(!hist.length)return;E=hist.pop();lastKey="";dirty=true;$("undo").disabled=!hist.length;$("msg").textContent="Undone. Not saved yet";redo(Math.min(cur,E.cuts.length-1));snap()};
+$("reset").onclick=()=>{mark("",()=>E=copy(orig));redo(0);$("msg").textContent="Back to the first version. Undo brings your edits back"};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("post").value);$("copy").textContent="Copied"}catch{$("post").select();$("copy").textContent="Press copy on your keyboard"}setTimeout(()=>$("copy").textContent="Copy text",2500)};
+$("save").onclick=async()=>{if(!db)return;$("save").disabled=true;$("msg").textContent="Saving…";
+  try{await db.doc("edits/current").set({...copy(E),savedAt:new Date().toString()});dirty=false;$("msg").textContent='Saved. Tell Claude "render my edits"';snap()}catch(e){$("msg").textContent="Couldn't save. Try again"}
+  $("save").disabled=false};
+
+async function boot(hot){
+  const d=await (await fetch("data.json")).json();clips=d.clips;byS=Object.fromEntries(clips.map(c=>[c.src,c]));orig=d.edl;E=copy(hot?.E||orig);dirty=!!hot?.dirty;draw();show(0);
+  $("msg").textContent=dirty?"Not saved yet":E.cuts.length+" cuts, "+total().toFixed(0)+" s";
+  try{db=await window.claude?.use?.("db")}catch{}
+  if(!db){$("msg").textContent="Preview only here. Open the page on claude.ai to save";return}
+  try{const s=await db.doc("edits/current").get();if(s.exists&&!dirty){const x=copy(s.data());delete x.savedAt;E={...copy(orig),...x};redo(0);$("msg").textContent="Your saved edits are loaded"}}catch{}
+  $("save").disabled=false;
+}
+const go=h=>boot(h).catch(()=>$("msg").textContent="Couldn't load the clips. Reload the page");
+window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

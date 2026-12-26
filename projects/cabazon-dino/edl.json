@@ -1,0 +1,168 @@
+{
+ "hook": [
+  "Christmas Eve",
+  "with the dinosaurs"
+ ],
+ "music": "monkeys",
+ "musicVol": 45,
+ "realVol": 100,
+ "note": "",
+ "cuts": [
+  {
+   "src": "23.mp4",
+   "start": 0.8,
+   "dur": 2.6,
+   "cap": ""
+  },
+  {
+   "src": "04.mp4",
+   "start": 0.3,
+   "dur": 1.7,
+   "cap": "there's a gift shop inside a dinosaur"
+  },
+  {
+   "src": "07.mp4",
+   "start": 0.3,
+   "dur": 1.6,
+   "cap": "="
+  },
+  {
+   "src": "09.mp4",
+   "start": 1.2,
+   "dur": 1.6,
+   "cap": ""
+  },
+  {
+   "src": "11.mp4",
+   "start": 1.3,
+   "dur": 2.0,
+   "cap": "so many choices"
+  },
+  {
+   "src": "08.mp4",
+   "start": 0.9,
+   "dur": 1.8,
+   "cap": "quick test drive"
+  },
+  {
+   "src": "13.mp4",
+   "start": 0.2,
+   "dur": 1.9,
+   "cap": ""
+  },
+  {
+   "src": "15.mp4",
+   "start": 0.5,
+   "dur": 2.7,
+   "cap": "the big purple one"
+  },
+  {
+   "src": "17.mp4",
+   "start": 0.75,
+   "dur": 2.2,
+   "cap": "Santa Rex!"
+  },
+  {
+   "src": "20.jpg",
+   "start": 0.0,
+   "dur": 1.5,
+   "cap": ""
+  },
+  {
+   "src": "25.mp4",
+   "start": 0.3,
+   "dur": 2.2,
+   "cap": "um... hello?"
+  },
+  {
+   "src": "27.mp4",
+   "start": 0.0,
+   "dur": 1.7,
+   "cap": "="
+  },
+  {
+   "src": "31.mp4",
+   "start": 0.0,
+   "dur": 2.2,
+   "cap": "that one! that one!"
+  },
+  {
+   "src": "33.jpg",
+   "start": 0.0,
+   "dur": 1.4,
+   "cap": "made a friend"
+  },
+  {
+   "src": "35.mp4",
+   "start": 0.0,
+   "dur": 1.7,
+   "cap": "don't go in there..."
+  },
+  {
+   "src": "37.jpg",
+   "start": 0.0,
+   "dur": 1.6,
+   "cap": "too late"
+  },
+  {
+   "src": "39.jpg",
+   "start": 0.0,
+   "dur": 1.8,
+   "cap": "fresh out of the egg"
+  },
+  {
+   "src": "42.mp4",
+   "start": 1.6,
+   "dur": 2.6,
+   "cap": "whoa"
+  },
+  {
+   "src": "43.jpg",
+   "start": 0.0,
+   "dur": 1.4,
+   "cap": "="
+  },
+  {
+   "src": "45.mp4",
+   "start": 3.9,
+   "dur": 2.3,
+   "cap": ""
+  },
+  {
+   "src": "47.mp4",
+   "start": 0.0,
+   "dur": 1.5,
+   "cap": "hi, triceratops"
+  },
+  {
+   "src": "51.mp4",
+   "start": 0.4,
+   "dur": 1.7,
+   "cap": "climbing up inside the T. rex"
+  },
+  {
+   "src": "52.mp4",
+   "start": 0.3,
+   "dur": 1.5,
+   "cap": "="
+  },
+  {
+   "src": "53.jpg",
+   "start": 0.0,
+   "dur": 1.9,
+   "cap": "made it to the teeth"
+  },
+  {
+   "src": "57.mp4",
+   "start": 2.6,
+   "dur": 2.4,
+   "cap": "found treasure"
+  },
+  {
+   "src": "59.jpg",
+   "start": 0.0,
+   "dur": 2.8,
+   "cap": "bye, dinos. see you next time"
+  }
+ ]
+}
