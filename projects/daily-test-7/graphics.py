@@ -11,7 +11,7 @@ CSS = f"""<style>
   text-shadow:0 2px 10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.5)}}
 .ts{{font-family:InterS;font-weight:600;font-size:48px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:1px}}
 .cp{{font-family:InterS;font-weight:600;font-size:84px;line-height:1.15;color:#fff;text-align:center;
-  text-shadow:0 2px 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5)}}
+  text-shadow:0 2px 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5);text-wrap:balance}}
 </style>"""
 key = lambda s: re.sub(r"\[(.+?)\]", r"\1", s)  # bỏ tô màu: chữ đơn giản
 
