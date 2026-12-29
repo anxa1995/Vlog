@@ -1,5 +1,5 @@
 # n src start dur ts1 ts2 caption   (~ ~ = không mốc giờ; = giữ chữ cut trước) — vlog 7: chữ đơn giản, không tô màu
-00 01.mp4  4.8   3    -          -
+00 01.mp4  0     5.5    -          -
 01 00.mp4  5     2    ~ ~        morning drive ☀️
 02 02.mp4  1     2    ~ ~        made it
 03 04.mp4  0.3   2.5  ~ ~        picking her color
