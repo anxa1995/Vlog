@@ -52,4 +52,5 @@ for n, src, ss, d, rest in rows:
     t += d
 for t0, t1, cap in caps:
     E.append(el(t0, t1, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
+E = [CSS]  # chủ kênh tự thêm chữ: video không có chữ
 build(E, [], os.path.join(sys.argv[1], "overlay.html"))
