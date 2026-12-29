@@ -32,7 +32,7 @@ def rose(cx, cy, s):
 
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
 E, t, caps = [CSS], 0.0, []
-SETS = {"03": "set 01 · navy blue", "09": "set 02 · lace cat-eye"}
+SETS = {"04": "set 01 · navy blue", "10": "set 02 · lace cat-eye"}
 HOOK = float(rows[0][3])
 # Hook — chữ đơn giản, nửa dưới để không che mặt.
 E.append(el(-1, HOOK - 0.04, 0, 1250, '<div class="hk"><div style="font-size:92px">spend the day</div>'
