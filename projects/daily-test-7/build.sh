@@ -18,7 +18,10 @@ grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
     ffmpeg -nostdin -v error -y -f lavfi -t $d -i anullsrc=r=48000:cl=stereo -c:a pcm_s16le "$W/aud/$n.wav"; continue
   fi
   w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | tr '\n' ,)
-  if [[ $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | python3 -c "import sys;v=[x for x in sys.stdin.read().replace(chr(10),',').split(',') if x];w,h=int(v[0]),int(v[1]);r=abs(int(v[2])) if len(v)>2 else 0;print(1 if (w>h)!=(r in (90,270)) else 0)") == 1 ]]; then  # clip ngang  # clip ngang: nền mờ + khung giữa
+  rot=$(awk -v s="$src" '$1==s{print $2}' "$P/rotate.txt" 2>/dev/null)
+  if [[ -n $rot ]]; then  # clip ngang quay từ trên xuống: xoay cho đầy khung dọc
+    vf="fps=30,transpose=$rot,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$z"
+  elif [[ $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:stream_side_data=rotation -of csv=p=0 "$W/src/$src" | python3 -c "import sys;v=[x for x in sys.stdin.read().replace(chr(10),',').split(',') if x];w,h=int(v[0]),int(v[1]);r=abs(int(v[2])) if len(v)>2 else 0;print(1 if (w>h)!=(r in (90,270)) else 0)") == 1 ]]; then  # clip ngang  # clip ngang: nền mờ + khung giữa
     vf="split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,boxblur=30:2,eq=brightness=-0.06[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,$z,fps=30"
   else
     vf="fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$z"

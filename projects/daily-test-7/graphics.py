@@ -32,14 +32,14 @@ def rose(cx, cy, s):
 
 rows = [l.split(None, 4) for l in open(os.path.join(HERE, "edl.txt")) if l.strip() and not l.startswith("#")]
 E, t, caps = [CSS], 0.0, []
-SETS = {"04": "set 01 · navy blue", "10": "set 02 · lace cat-eye"}
+SETS = {"04": "set 01 · navy blue", "09": "set 02 · lace cat-eye"}
 HOOK = float(rows[0][3])
 # Hook — chữ đơn giản, nửa dưới để không che mặt.
 E.append(el(-1, HOOK - 0.04, 0, 1250, '<div class="hk"><div style="font-size:92px">spend the day</div>'
             '<div style="font-size:92px">with me 💅</div></div>', w=1080))
 for n, src, ss, d, rest in rows:
     d = float(d); parts = rest.split()
-    if parts[0] != "-":
+    if parts and parts[0] != "-":
         ts, cap = " ".join(parts[:2]), " ".join(parts[2:])
         if n in SETS:  # nhãn tách bộ móng
             E.append(el(t + 0.03, t + d - 0.04, 0, 200, f'<div style="width:1080px;text-align:center"><span class="ts">{SETS[n]}</span></div>', w=1080))
@@ -51,6 +51,6 @@ for n, src, ss, d, rest in rows:
             caps.append([t + 0.12, t + d - 0.04, cap])
     t += d
 for t0, t1, cap in caps:
+    if not cap.strip(): continue
     E.append(el(t0, t1, 60, 1290, f'<div class="cp" style="width:960px">{key(cap)}</div>', w=960))
-E = [CSS]  # chủ kênh tự thêm chữ: video không có chữ
 build(E, [], os.path.join(sys.argv[1], "overlay.html"))

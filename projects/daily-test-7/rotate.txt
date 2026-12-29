@@ -1,0 +1,5 @@
+# clip quay ngang trên bàn: xoay cho đầy khung dọc (1 = theo chiều kim đồng hồ, 2 = ngược)
+20.mp4 1
+21.mp4 1
+26.mp4 2
+29.mp4 2
