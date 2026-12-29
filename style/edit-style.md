@@ -35,3 +35,4 @@ highpass 80Hz → khử ồn → compressor → loudnorm −14 LUFS. Chưa có n
 - Cảnh kết quả: chọn khung thấy **đủ cả bộ móng**, không zoom từng ngón; kết thúc bằng ảnh final của bộ móng.
 - Chỉ xuất bản có âm thanh.
 - Ảnh final: chỉnh sáng + bớt vàng cam cho khớp tông clip (eq gamma 1.28, colorbalance thêm xanh lam ở vùng giữa).
+- (Từ vlog 7) Chủ kênh muốn **đơn giản**: bỏ tô màu từ khoá, chỉ 1 font đơn giản (Inter SemiBold, chữ trắng, bóng mờ nhẹ) cho hook, caption và nhãn set. Mẫu: `projects/daily-test-7/graphics.py`.
