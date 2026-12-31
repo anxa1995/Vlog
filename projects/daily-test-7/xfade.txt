@@ -1,0 +1,3 @@
+# chuyển cảnh mờ dần vào các cut này (đổi phần: vào set 01, vào set 02)
+04
+09

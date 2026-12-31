@@ -6,7 +6,13 @@ mkdir -p "$W/seg" "$W/aud"; rm -f "$W"/seg/* "$W"/aud/*
 # ảnh final: sáng hơn + bớt vàng cam cho khớp tông clip kết quả
 PHOTO_FX="eq=gamma=1.12:brightness=0.02:saturation=0.97"
 Z="null"  # không zoom / không tăng tốc — chỉ jump cut
+EXT=" $(python3 -c "
+import os
+r=[l.split()[0] for l in open('$P/edl.txt') if l.strip() and not l.startswith('#')]
+x={l.split()[0] for l in open('$P/xfade.txt') if l.strip() and not l.startswith('#')} if os.path.exists('$P/xfade.txt') else set()
+print(' '.join(r[i] for i in range(len(r)-1) if r[i+1] in x))") "
 grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
+  [[ $EXT == *" $n "* ]] && d=$(python3 -c "print($d+0.5)")  # dài thêm cho chuyển cảnh mờ dần
   z=${Z//DUR/$d}
   if [[ $src == *.JPG || $src == *.jpg ]]; then
     if [[ $(python3 -c "from PIL import Image;im=Image.open('$W/src/$src');w,h=im.size;o=im.getexif().get(274,1);print(1 if (w>h)!=(o in (5,6,7,8)) else 0)") == 1 ]]; then  # ảnh ngang: hiện cả bộ móng, nền mờ
@@ -29,10 +35,7 @@ grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
   ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -an -filter_complex "$vf" -c:v libx264 -preset medium -crf 10 -pix_fmt yuv420p -r 30 "$W/seg/$n.mp4"
   ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -vn -map 0:a:0 -af "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(python3 -c "print($d-0.1)"):d=0.1,apad,atrim=0:$d" -c:a pcm_s16le "$W/aud/$n.wav"
 done
-ls "$W"/seg/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > "$W/concat.txt"
-ls "$W"/aud/*.wav | sort | sed "s/^/file '/;s/$/'/" > "$W/aconcat.txt"
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$W/concat.txt" -c:v libx264 -preset medium -crf 8 -pix_fmt yuv420p "$W/base.mp4"
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$W/aconcat.txt" -c copy "$W/ambient.wav"
+python3 "$P/assemble.py" "$P" "$W"
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/base.mp4"); echo "base $DUR s"
 python3 "$P/graphics.py" "$W"
 rm -rf "$W/frames"; mkdir -p "$W/frames"; N=$(python3 -c "import math;print(math.ceil($DUR*30))")
