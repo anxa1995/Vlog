@@ -6,7 +6,7 @@ head = [l for l in open(f"{P}/edl.txt") if l.startswith("#")]
 h = d["hookCut"]; rows = [f"00 {h['src']:<7} {h['start']:<5} {h['dur']:<4} -          -"]
 sets = {}
 for i, c in enumerate(d["cuts"], 1):
-    n = f"{i:02d}"; cap = c["cap"].strip() or "="
+    n = f"{i:02d}"; cap = c["cap"].strip()  # trống = không chữ
     if c.get("set", "").strip(): sets[n] = c["set"].strip()
     rows.append(f"{n} {c['src']:<7} {c['start']:<5} {c['dur']:<4} ~ ~        {cap}")
 open(f"{P}/edl.txt", "w").write("".join(head) + "\n".join(rows) + "\n")
