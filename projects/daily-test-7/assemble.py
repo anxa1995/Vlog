@@ -17,17 +17,17 @@ for r in rows:
 for r in rows:
     args += ["-i", f"{W}/aud/{r[0]}.wav"]
 N = len(rows)
-pre = [f"[{j}:v]fps=30,settb=1/30000,setpts=PTS-STARTPTS,format=yuv420p[s{j}]" for j in range(N)]
+pre = [f"[{j}:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[s{j}]" for j in range(N)]
 pre += [f"[{N+j}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS[t{j}]" for j in range(N)]
 v, a, T = "[s0]", "[t0]", float(rows[0][3])
 for j in range(1, N):
     n, d = rows[j][0], float(rows[j][3])
     o_v, o_a = f"[v{j}]", f"[a{j}]"
     if n in xf:
-        vf.append(f"{v}[s{j}]xfade=transition=fade:duration={XF}:offset={T:.3f}{o_v}")
+        vf.append(f"{v}[s{j}]xfade=transition=fade:duration={XF}:offset={T:.3f},fps=30{o_v}")
         af.append(f"{a}[t{j}]acrossfade=d={XF}:c1=tri:c2=tri{o_a}")
     else:
-        vf.append(f"{v}[s{j}]concat=n=2:v=1:a=0{o_v}")
+        vf.append(f"{v}[s{j}]concat=n=2:v=1:a=0,fps=30{o_v}")
         af.append(f"{a}[t{j}]concat=n=2:v=0:a=1{o_a}")
     v, a, T = o_v, o_a, T + d
 fc = ";".join(pre + vf + af)
