@@ -1,2 +1,2 @@
-# cut tắt tiếng (chủ kênh yêu cầu)
-07
+# cut tắt tiếng (chủ kênh yêu cầu) — số theo EDL; panel đánh số #n+1
+06

@@ -1,2 +1,3 @@
 # bộ lọc thêm cho từng cut (n<TAB>filter)
 22	bilateral=sigmaS=12:sigmaR=0.09:planes=1,hqdn3d=3:2:0:0,eq=brightness=0.03:contrast=1.05:saturation=1.1,unsharp=5:5:0.5
+21	bilateral=sigmaS=12:sigmaR=0.09:planes=1,hqdn3d=3:2:0:0,eq=brightness=0.03:contrast=1.05:saturation=1.1,unsharp=5:5:0.5
