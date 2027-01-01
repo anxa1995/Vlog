@@ -4,9 +4,9 @@
 02 02.mp4  1     2    ~ ~        made it
 03 03.mp4  0     2.1  ~ ~        
 04 04.mp4  0     3.8  ~ ~        
-05 05.mp4  0.5   2    ~ ~        Gray, but we didn't like it
-06 07.mp4  0     5.8  ~ ~        =
-07 08.mp4  1.5   2.5  ~ ~        Wait for it!!!
+05 05.mp4  0.5   2    ~ ~        Gray
+06 07.mp4  0     5.8  ~ ~        but we didn't like it!
+07 08.mp4  1.5   2.5  ~ ~        
 08 09.mp4  3     2.5  ~ ~        all done ✨
 09 12.mp4  1     2.4  ~ ~        her inspo today
 10 12.mp4  9     6.6  ~ ~        =

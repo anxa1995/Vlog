@@ -32,7 +32,12 @@ grep -v '^#' "$P/edl.txt" | while read n src ss d rest; do
   else
     vf="fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,$z"
   fi
+  fx=$(awk -F'\t' -v n="$n" '$1==n{print $2}' "$P/fx.txt" 2>/dev/null)
+  [[ -n $fx ]] && vf="$vf,$fx"  # làm sạch / chỉnh riêng cut này
   ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -an -filter_complex "$vf" -c:v libx264 -preset medium -crf 10 -pix_fmt yuv420p -r 30 "$W/seg/$n.mp4"
+  if grep -qx "$n" "$P/mute.txt" 2>/dev/null; then  # chủ kênh muốn tắt tiếng cut này
+    ffmpeg -nostdin -v error -y -f lavfi -t $d -i anullsrc=r=48000:cl=stereo -c:a pcm_s16le "$W/aud/$n.wav"; continue
+  fi
   ffmpeg -nostdin -v error -y -ss $ss -t $d -i "$W/src/$src" -vn -map 0:a:0 -af "aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(python3 -c "print($d-0.1)"):d=0.1,apad,atrim=0:$d" -c:a pcm_s16le "$W/aud/$n.wav"
 done
 python3 "$P/assemble.py" "$P" "$W"
